@@ -20,7 +20,7 @@ class ExpenseTracker:
             raise ValueError("Amount must be numeric.")
         with open(self.file, "a", newline="", encoding="utf-8") as f:
             writer = csv.writer(f)
-            writer.writerow([datetime.now().strftime("%Y-%m-%d %H:%M:%S"), item, f"{amount:.2f}", category])
+            writer.writerow([datetime.now().strftime("%Y-%m-%d"), item, f"{amount:.2f}", category])
 
     def view(self, as_dict=False):
         with open(self.file, "r", encoding="utf-8") as f:
